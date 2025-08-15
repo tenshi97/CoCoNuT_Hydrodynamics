@@ -14,14 +14,19 @@ c     ============================================================
       real (kind=rk), allocatable :: pos_tracer_r_old(:)
       real (kind=rk), allocatable :: pos_tracer_theta(:)
       real (kind=rk), allocatable :: pos_tracer_theta_old(:)
+      real (kind=rk), allocatable :: pos_tracer_phi(:)
+      real (kind=rk), allocatable :: pos_tracer_phi_old(:)
       real (kind=rk), allocatable :: v_1_tracer(:)
       real (kind=rk), allocatable :: v_2_tracer(:)
+      real (kind=rk), allocatable :: v_3_tracer(:)
       real (kind=rk) :: tracer_printtime = -1
       integer (kind=ik), allocatable :: tracer_ci_r(:)
       integer (kind=ik), allocatable :: tracer_ci_theta(:)
+      integer (kind=ik), allocatable :: tracer_ci_phi(:)
       integer (kind=ik), allocatable :: tracer_id(:)
       integer (kind=ik), allocatable ::tracer_proc(:)
       integer (kind=ik) :: qyrays_t
+      integer (kind=ik) :: qzrays_t
       integer (kind=ik) n_ts,n_te
       CONTAINS
 c     ============================================================
@@ -47,7 +52,7 @@ c     &  trnum_rstrt
       outfilename = 'debugmpi/file'//procstr // '.'//suffix
       dfilename = 'debugmpi/debug'// procstr // '.'//suffix
       mpifilename = 'debugmpi/mpi' // procstr // '.'//suffix
-      OPEN(UNIT=7777,FILE=outfilename)
+      OPEN(UNIT=7,FILE=outfilename)
       OPEN(UNIT=8888,FILE=dfilename)
       open(UNIT=9999,FILE=mpifilename)
       if(tracer_rstrt) then
@@ -57,9 +62,11 @@ c     &  trnum_rstrt
       tracer_num = tracer_pp
       tracer_total = tracer_pp * nprocs
       qyrays_t = n_e-n_s+1
+      qzrays_t
       WRITE(7777,*) "INIT INFO:tracer per process:",tracer_pp
       WRITE(7777,*) "INIT INFO:tracer total",tracer_total
       WRITE(7777,*) "INIT INFO:y-rays total",qyrays_t
+      WRITE(7777,*)
       allocate(
      &  pos_tracer_r(tracer_num),
      &  pos_tracer_r_old(tracer_num),

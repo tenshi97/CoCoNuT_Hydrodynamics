@@ -42,6 +42,8 @@ c     ==================================================================
       IMPLICIT NONE
 
       integer (kind=ik) :: i, j, k, l
+      character*64 :: procstr, trnum_optn, trid_optn,
+     &                trx_optn, try_optn
 #ifdef MPI_HYDRO
       integer (kind=ik) :: fh, ierr
 #endif
@@ -113,7 +115,7 @@ c     ==================================================================
       call writeq(fd,"fnu",fnu(1:m,n_s:n_e,o_s:o_e),
      &     'Eulerian neutrino flux density', 'geometric', 
      &     'radius:xzn', 'theta:yzn', 'phi:zzn',
-     &     (/1,m, n_s,n_e, o_s,o_e/), 
+     &     (/1,m, n_s,n_e, o_s,o_e/),
      &     (/1,m, 1,n, 1,o /))
       call writeq(fd,"m_grav_1_ini",m_grav_1_ini,
      &     'gravitational mass', 'geometric')
@@ -122,7 +124,7 @@ c     ==================================================================
     
 #ifdef CFC_MHD
       call writeq(fd,"b_cap_1_hat",b_cap_1_hat (1:m,n_s:n_e,o_s:o_e),
-     &     'Eulerian r-momentum density', 'geometric', 
+     &     'Eulerian r-momentum density', 'geometric',
      &     'radius:xzn', 'theta:yzn', 'phi:zzn',
      &     (/1,m, n_s,n_e, o_s,o_e/), 
      &     (/1,m, 1,n, 1,o /))
@@ -176,7 +178,30 @@ c     ==================================================================
      &     "index",(/n_ts,n_te/),(/1,tracer_total/))
       call writeq(fd,"try",pos_tracer_theta,"Tr Y","cm",
      &  "index",(/n_ts,n_te/),(/1,tracer_total/))
-    
+
+      WRITE(unit=procstr,fmt='(i4)') myproc
+
+      procstr = trim(adjustl(procstr))
+
+      trnum_optn = 'trnum' // procstr
+      trid_optn = 'trid' // procstr
+      trx_optn = 'trx' // procstr
+      try_optn = 'try' // procstr
+      
+      
+      WRITE(7777,*) 'test for subgroups', trnum_optn, n_te-n_ts+1 
+      call writeq(fd, trnum_optn, n_te-n_ts+1, 
+     &     'transport timestep number' , '1')
+      WRITE(7777,*) 'test1',trid_optn
+      call writeq(fd,trid_optn,tracer_id,"ID","1","index",
+     &     (/1,n_te-n_ts+1/),(/1,n_te-n_ts+1/))
+      WRITE(7777,*) 'test2',trx_optn
+      call writeq(fd,trx_optn,pos_tracer_r,"Tr X","cm",
+     &     "index",(/1,n_te-n_ts+1/),(/1,n_te-n_ts+1/))
+      WRITE(7777,*) 'test3',try_optn
+      call writeq(fd,try_optn,pos_tracer_theta,"Tr Y","cm",
+     &  "index",(/1,n_te-n_ts+1/),(/1,n_te-n_ts+1/))
+      WRITE(7777,*) 'test4'
       call close_data_file(fd)
 
       return

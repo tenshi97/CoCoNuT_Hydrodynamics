@@ -239,6 +239,8 @@ subroutine write_output_files
   integer(kind=ik) :: ys, ye, ys0, ys_gpo
   integer(kind=ik) :: zs, ze, zs0
   real(kind=rk)     :: mapra2hyd_self(2), mapra2hyd_children(2)
+  character*64 :: procstr, trnum_optn, trid_optn
+  character*64 :: trx_optn, try_optn
 #ifdef MPI_HYDRO
   process = myproc
   ys = qy_s
@@ -447,6 +449,26 @@ subroutine write_output_files
        "index",(/n_ts,n_te/),(/1,tracer_total/))
      call writeq(hfile,"try",pos_tracer_theta,"Tracer Particles Y Coordinate(Spherical-Polar)","cm", &
        "index",(/n_ts,n_te/),(/1,tracer_total/))
+      
+     write(trnum_optn, '(a, i0, a)') 'proc', myproc, 'trnum'
+     write(trid_optn, '(a, i0, a)') 'proc', myproc, 'trid'
+     write(trx_optn, '(a, i0, a)') 'proc', myproc, 'trx'
+     write(try_optn, '(a, i0, a)') 'proc', myproc, 'try'
+      
+      
+      WRITE(7777,*) 'test for subgroups', trnum_optn, n_te-n_ts+1 
+      call writeq(hfile, trnum_optn, n_te-n_ts+1, &     
+      'transport timestep number' , '1')
+      WRITE(7777,*) 'test1',trid_optn
+      call writeq(hfile,trid_optn,tracer_id,"ID","1","index", &     
+      (/1,n_te-n_ts+1/),(/1,n_te-n_ts+1/))
+      WRITE(7777,*) 'test2',trx_optn
+      call writeq(hfile,trx_optn,pos_tracer_r,"Tr X","cm", &     
+      "index",(/1,n_te-n_ts+1/),(/1,n_te-n_ts+1/))
+      WRITE(7777,*) 'test3',try_optn
+      call writeq(hfile,try_optn,pos_tracer_theta,"Tr Y","cm", &  
+      "index",(/1,n_te-n_ts+1/),(/1,n_te-n_ts+1/))
+      WRITE(7777,*) 'test4'
       
      !  Magic Number:48 need to be replaced when it is known which variable denotes the total processes number
      !  Tracer Module Output

@@ -1118,11 +1118,11 @@ ccc   recover the primitive (physical) variables rho, v^i, W, epsilon
          call recover_primitives
 
       end do
+ccc   end of Runge-Kutta loop
       call MPI_TRACER
       call parameter_interp
       call tracer_print
 
-ccc   end of Runge-Kutta loop
 
 #if defined(OPENMP_CFC) && (defined(OPEN_MP_2D) || defined(OPEN_MP_3D))
 !$OMP END PARALLEL
